@@ -143,7 +143,7 @@ Include specific numerical insights and their implications."""
 
 def analyze_with_gemini(prompt):
     try:
-        genai.configure(api_key='AIzaSyAQA-pdDgY5IoRZbnkOHHTHAw_7koNOZxE')
+        genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
         model = genai.GenerativeModel('gemini-1.5-flash')
         
         response = model.generate_content(prompt)
